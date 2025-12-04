@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Zymal Alyan!</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f3f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container-card {
+    max-width: 420px;
+    width: 100%;
+    min-height: 100vh;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    background:white;
+    border-radius:1rem;
+}
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    transition: opacity 0.5s ease;
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+}
+.page.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.card-flip {
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+}
+.card-flip.flipped {
+    transform: rotateY(180deg);
+}
+.card-face {
+    backface-visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.card-back {
+    transform: rotateY(180deg);
+}
+.large-emoji {
+    font-size: 4rem;
+}
+#cake-image {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+#cake-image.show {
+    opacity: 1;
+}
+#wish-card {
+    transform: scale(0.9);
+    opacity: 0;
+    transition: all 0.7s;
+}
+#wish-card.scale-100 {
+    transform: scale(1);
+    opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<div id="app" class="container-card">
+
+<!-- Page 1: Greeting -->
+<div id="page-1" class="page active flex flex-col justify-center items-center text-center">
+    <span class="large-emoji">🎂</span>
+    <h1 class="text-3xl font-extrabold text-pink-600 mb-2 mt-4">Happy Birthday!</h1>
+    <h2 class="text-5xl font-black text-pink-800 leading-tight">Zymal Alyan</h2>
+    <p class="text-gray-600 mb-6 px-4 mt-4">Today is all about celebrating the most amazing person in the world!</p>
+    <button onclick="nextPage(2)" class="bg-pink-500 hover:bg-pink-600 transition duration-300 text-white text-xl font-bold py-3 px-10 rounded-full shadow-lg transform hover:scale-105">
+        Let's Gooo
+    </button>
+</div>
+
+<!-- Page 2: Letter intro -->
+<div id="page-2" class="page text-center">
+    <p class="text-xl font-semibold text-pink-600 mt-6">💌 A Birthday Love Letter</p>
+    <p class="text-sm text-gray-500 mb-4">From my heart to the birthday queen 👑</p>
+    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-pink-300">
+        <p class="text-gray-600">Today marks another year of your incredible existence, and I couldn't be more grateful to celebrate it with you. You bring so much joy, laughter, and love into this world – and into my life.</p>
+    </div>
+    <button onclick="nextPage(3)" class="mt-6 bg-pink-500 hover:bg-pink-600 text-white py-3 px-8 rounded-full">Continue to Cake</button>
+</div>
+
+<!-- Page 3: Cake with confetti -->
+<div id="page-3" class="page text-center">
+    <p class="text-3xl font-extrabold text-pink-600 mt-6 mb-4">It's Cake Time! 🍰</p>
+    <div class="relative w-full h-64 bg-gray-100 rounded-lg overflow-hidden flex items-center justify-center">
+        <!-- Hidden Cake -->
+        <div id="cake-image" class="absolute w-48 h-48 bg-yellow-200 border-8 border-yellow-500 rounded-full flex items-center justify-center">
+            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full">
+                <!-- Candle -->
+                <div class="w-2 h-12 bg-white border border-gray-300"></div>
+                <div class="w-3 h-3 bg-red-400 rounded-full mx-auto -mt-1 animate-pulse"></div>
+            </div>
+        </div>
+        <!-- Knife -->
+        <div id="knife" class="absolute left-0 top-0 h-full w-1 bg-red-500 cursor-grab"></div>
+        <!-- Perfect Cut message -->
+        <div id="perfect-cut-message" class="absolute inset-0 flex items-center justify-center bg-green-500/80 text-white text-3xl font-black rounded-lg transition-opacity duration-500 opacity-0 pointer-events-none">
+            Perfect Cut! 🎉
+        </div>
+    </div>
+    <button id="cake-next-btn" onclick="nextPage(4)" class="bg-gray-300 text-gray-600 text-lg font-bold py-3 px-8 rounded-full mt-4 cursor-not-allowed" disabled>
+        Make a Wish
+    </button>
+</div>
+
+<!-- Page 4: Wish -->
+<div id="page-4" class="page flex flex-col justify-center items-center text-center py-12">
+    <span class="large-emoji">🐈✨</span>
+    <p class="text-3xl font-extrabold text-pink-600 mb-4 mt-4">Time to Make a Wish! ✨</p>
+    <button onclick="nextPage(5)" class="bg-yellow-500 hover:bg-yellow-600 text-white text-xl py-3 px-10 rounded-full shadow-lg">I've Made My Wish!</button>
+</div>
+
+<!-- Page 5: Wish Cards -->
+<div id="page-5" class="page text-center">
+    <p class="text-xl font-extrabold text-pink-600 mt-6 mb-2">Birthday Wishes Cards 💌</p>
+    <div class="space-y-4">
+        <div class="h-40 relative bg-white rounded-xl shadow-xl perspective-1000" onclick="flipCard(this)">
+            <div class="card-flip">
+                <div class="card-face bg-pink-200 flex flex-col justify-center items-center">
+                    <span class="large-emoji">🐱</span>
+                    <p class="text-2xl font-black text-pink-700">LOVE YOU</p>
+                </div>
+                <div class="card-face card-back bg-white border border-pink-400 p-4">
+                    <p>Happy Birthday! Your light brightens the world.</p>
+                </div>
+            </div>
+        </div>
+        <div class="h-40 relative bg-white rounded-xl shadow-xl perspective-1000" onclick="flipCard(this)">
+            <div class="card-flip">
+                <div class="card-face bg-blue-200 flex flex-col justify-center items-center">
+                    <span class="large-emoji">🕷</span>
+                    <p class="text-2xl font-black text-blue-700">Be Amazing</p>
+                </div>
+                <div class="card-face card-back bg-white border border-blue-400 p-4">
+                    <p>May your year be an endless adventure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button onclick="nextPage(6)" class="mt-4 bg-pink-500 hover:bg-pink-600 text-white py-3 px-8 rounded-full">Final Message</button>
+</div>
+
+<!-- Page 6: Final Letter -->
+<div id="page-6" class="page text-center py-12">
+    <p class="text-xl font-semibold text-pink-600">Final Birthday Letter</p>
+    <div class="bg-white p-6 rounded-2xl shadow-xl border-t-8 border-pink-500 mt-4 relative">
+        <p class="text-xl font-bold text-pink-700 mb-4">My dearest birthday princess,</p>
+        <p class="text-gray-600">May this new year bring you everything your heart desires and more joy than you can imagine. Every moment with you is a gift.</p>
+    </div>
+    <!-- Wish Card inside letter -->
+    <div id="wish-card" class="max-w-md mx-auto mt-6 p-6 rounded-2xl shadow-xl bg-pink-50 border-l-4 border-pink-500">
+        <p class="text-gray-700 text-lg leading-relaxed">
+        My dearest Zymal Alyan, today we celebrate the wonderful person you are, the joy you bring into every room, and the warmth you spread to everyone around you. Your smile brightens the darkest days, and your laughter is the melody that lifts every heart. I hope this year grants you endless happiness, unforgettable adventures, and countless moments of love and laughter. May you always chase your dreams, embrace new experiences, and know that you are cherished more than words can express. On this special day, I wish you health, prosperity, and the courage to follow your heart wherever it leads. May every sunrise bring hope, every sunset bring peace, and may your journey ahead be filled with magical memories. Happy birthday, my dear — today is your day to shine, be celebrated, and feel loved beyond measure.
+        </p>
+    </div>
+    <button id="seal-btn" onclick="sealTheLetter()" class="bg-pink-500 hover:bg-pink-600 text-white py-3 px-10 rounded-full mt-6">Seal The Letter</button>
+    <button id="restart-btn" onclick="nextPage(1)" class="bg-gray-300 text-gray-600 py-3 px-10 rounded-full mt-4 hidden">Experience Again</button>
+</div>
+
+<canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none"></canvas>
+
+</div>
+
+<script>
+// Page navigation
+let currentPage = 1;
+function showPage(pageNumber){
+    document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+    });
+    document.getElementById('page-'+pageNumber).classList.add('active');
+    currentPage=pageNumber;
+}
+function nextPage(n){showPage(n);}
+
+// Card flip
+function flipCard(c){c.querySelector('.card-flip').classList.toggle('flipped');}
+
+// Seal letter
+function sealTheLetter(){
+    document.getElementById('seal-btn').textContent='Sealed!';
+    document.getElementById('seal-btn').disabled=true;
+    document.getElementById('seal-btn').classList.add('bg-green-500','cursor-not-allowed');
+    document.getElementById('restart-btn').classList.remove('hidden');
+
+    // Show wish card
+    const card = document.getElementById('wish-card');
+    card.classList.add('scale-100');
+}
+
+// Cake cut + confetti
+const knife=document.getElementById('knife');
+const cakeNextBtn=document.getElementById('cake-next-btn');
+const perfectCutMessage=document.getElementById('perfect-cut-message');
+const cakeImage=document.getElementById('cake-image');
+let isDragging=false, cutComplete=false;
+
+knife.addEventListener('mousedown',()=>isDragging=true);
+document.addEventListener('mouseup',()=>isDragging=false);
+document.addEventListener('mousemove',(e)=>{
+    if(!isDragging||currentPage!==3) return;
+    const rect=knife.parentElement.getBoundingClientRect();
+    let x=e.clientX-rect.left;
+    if(x<0)x=0;
+    if(x>rect.width)x=rect.width;
+    knife.style.transform=`translateX(${x}px)`;
+    const center=rect.width/2;
+    if(Math.abs(x-center)<20&&!cutComplete){
+        perfectCutMessage.style.opacity='1';
+        cakeNextBtn.disabled=false;
+        cakeNextBtn.classList.remove('bg-gray-300','text-gray-600','cursor-not-allowed');
+        cakeNextBtn.classList.add('bg-pink-500','hover:bg-pink-600');
+        cutComplete=true;
+        launchConfetti();
+        cakeImage.classList.add('show');
+    }
+    else if(cutComplete) perfectCutMessage.style.opacity='0';
+});
+
+// Simple confetti effect
+function launchConfetti(){
+    const canvas=document.getElementById('confetti-canvas');
+    const ctx=canvas.getContext('2d');
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    const confettis=[];
+    for(let i=0;i<150;i++){
+        confettis.push({
+            x:Math.random()*canvas.width,
+            y:Math.random()*canvas.height-200,
+            r:Math.random()*6+2,
+            d:Math.random()*50+10,
+            color:`hsl(${Math.random()*360},100%,50%)`,
+            tilt:Math.random()*10-10,
+            tiltAngleIncrement:Math.random()*0.07+0.05
+        });
+    }
+    let animationFrame;
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confettis.forEach(c=>{
+            ctx.beginPath();
+            ctx.lineWidth=c.r;
+            ctx.strokeStyle=c.color;
+            ctx.moveTo(c.x+c.tilt+c.r/2,c.y);
+            ctx.lineTo(c.x+c.tilt,c.y+c.tilt+c.r/2);
+            ctx.stroke();
+        });
+        update();
+    }
+    function update(){
+        confettis.forEach(c=>{
+            c.tiltAngle+=c.tiltAngleIncrement;
+            c.y+=Math.cos(c.d)+1+c.r/2;
+            c.tilt=Math.sin(c.tiltAngle)*15;
+            if(c.y>canvas.height){c.y=-10;c.x=Math.random()*canvas.width;}
+        });
+        animationFrame=requestAnimationFrame(draw);
+    }
+    draw();
+    setTimeout(()=>cancelAnimationFrame(animationFrame),4000);
+}
+
+showPage(1);
+</script>
+
+</body>
+</html>
